@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<section>
+    <form action="/" method="GET">
+        <label for="title-filter">Wyszukaj tytuł:</label>
+        <input type="text" id="title-filter" name="title" value="<%= typeof titleFilter !== 'undefined' ? titleFilter : '' %>" placeholder="Wyszukaj" />
+
+        <label for="filterStatus">Filtruj status:</label>
+        <select id="filterStatus" name="status" onchange="this.form.submit()">
+            <option value="" <%=!status === 'all' ? 'selected' : '' %>>Wszystkie</option>
+            <option value="dostepna" <%= status === 'dostepna' ? 'selected' : '' %>>Dostepne</option>
+            <option value="wypozyczona" <%= status === 'wypozyczona' ? 'selected' : '' %>>Wypozyczona</option>
+        </select>
+        <button type="submit">Szukaj</button>
+        <noscript><button type="submit">Filtruj</button></noscript>
+    </form>
+</section>
+
+<% if (!books || books.length === 0) { %>
+    <p>Brak książek dla wybranego statusu.</p>
+<% } else { %>
+    <ul>
+        <% books.forEach(book => { %>
+        <li>
+            <a href="/preview/<%= book._id %>"><b><%= book.title %></b></a> - <%= book.status %>
+            <a href="/edit/<%= book._id %>">Edytuj</a>  
+            <form action="/delete/<%= book._id%>" method="POST" style="display:inline;">
+                <button type="submit">Usuń</button>
+            </form> 
+        </li>
+        <% }) %>
+    </ul>
+<% } %>
+<%- include('../partials/footer') %>

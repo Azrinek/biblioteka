@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+
+<h2>Podgląd</h2>
+<% if (!book) { %>
+    <p>Nie znaleziono książki.</p>
+<% } else { %>
+    <p>Tytuł: <b><%= book.title %></b></p>
+    <p>Autor: <b><%= book.author %></b></p>
+    <p>Treść: <b><%= book.content %></b></p>
+    <p>Status: <b><%= book.status %></b></p>
+    <p>Rok: <b><%= book.year ? book.year : 'Brak danych' %></b></p>
+<% } %>
+<p><a href="/">Wróć do listy</a></p>
+
+<%- include('../partials/footer') %>

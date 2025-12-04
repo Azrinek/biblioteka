@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+
+<h2>Dodaj książkę</h2>
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Tytuł" required><br>
+    <input type="text" name="author" placeholder="Autor" required><br>
+    <textarea name="content" placeholder="Treść"></textarea><br>
+    <select name="status" id="status">
+        <option value="dostepna">Dostępne</option>
+        <option value="wypozyczona">Wypożyczona</option>
+    </select><br>
+    <input type="number" id="year" name="year" min="0" max="2025" step="1" placeholder="Rok"><br>
+    <button type="submit">Zapisz</button>
+</form>
+
+<%- include('../partials/footer') %>
